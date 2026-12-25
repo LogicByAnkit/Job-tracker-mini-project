@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Application Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Job Application Tracker</h1>
+
+        <form id="applicationForm">
+
+            <input
+                type="text"
+                id="company"
+                placeholder="Company Name"
+            >
+
+            <input
+                type="text"
+                id="role"
+                placeholder="Job Role"
+            >
+
+            <select id="status">
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <button type="submit">Add Application</button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <h2>Filter Applications</h2>
+
+        <div id="filters">
+
+            <button type="button" data-status="All">All</button>
+
+            <button type="button" data-status="Applied">Applied</button>
+
+            <button type="button" data-status="Interview">Interview</button>
+
+            <button type="button" data-status="Rejected">Rejected</button>
+
+        </div>
+
+        <h2>My Applications</h2>
+
+        <p id="count"></p>
+
+        <div id="applicationList"></div>
+
+    </div>
+
+</body>
+</html>
