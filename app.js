@@ -18,7 +18,7 @@ const filters = document.querySelector("#filters");
 
 const count = document.querySelector("#count");
 
-
+const searchCompany = document.querySelector("#searchCompany");
 // =====================================
 // 2. LOAD APPLICATIONS FROM STORAGE
 // =====================================
@@ -82,6 +82,16 @@ function render() {
         );
 
     }
+     // Get search input
+    const searchText = searchCompany.value.toLowerCase().trim();
+
+    // Apply company search
+    filteredApplications = filteredApplications.filter(
+        function(application) {
+
+            return  application.company.toLowerCase().includes(searchText);
+        }
+    );
 
     // Display count
     count.textContent =
@@ -375,3 +385,10 @@ const allButton = filters.querySelector('[data-status="All"]');
 allButton.classList.add("active");
 
 render();
+
+searchCompany.addEventListener("input", function(event) {
+
+        render();
+
+
+    });
